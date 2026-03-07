@@ -33,6 +33,12 @@
 # Ignore key files for decrypting credentials and more.
 /config/*.key
 
+# Internal planning docs
+/VERDIKT_BUILD_PLAN.md
+/VERDIKT_UI_SPEC.md
+/verdikt_ui.html
+/.claude/
+
 
 /app/assets/builds/*
 !/app/assets/builds/.keep
