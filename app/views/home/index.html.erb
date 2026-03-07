@@ -1,11 +1,6 @@
 <%= render "shared/nav" %>
 
-<!-- TICKER -->
-<div class="ticker">
-  <span class="ticker-inner">
-    &nbsp;
-  </span>
-</div>
+<%= render "shared/ticker" %>
 
 <!-- HERO -->
 <section class="hero">
@@ -17,10 +12,10 @@
   </h1>
   <p class="hero-sub">Paste any product URL. Get a clear verdict in seconds. No charts. No noise. Just: buy, wait, or skip.</p>
 
-  <div class="input-wrap">
-    <input class="url-input" type="text" placeholder="Paste any product URL — Amazon, Shopee, Mercado Livre, anywhere..." id="product-url" />
-    <button class="analyze-btn" id="analyze-btn">Analyze</button>
-  </div>
+  <%= form_with url: analyses_path, method: :post, class: "input-wrap" do |f| %>
+    <%= f.text_field :url, class: "url-input", placeholder: "Paste any product URL — Amazon, Shopee, Mercado Livre, anywhere...", required: true %>
+    <%= f.submit "Analyze", class: "analyze-btn" %>
+  <% end %>
 
   <p class="input-hint">Works on any store &middot; Free &middot; No account needed</p>
 
@@ -98,7 +93,7 @@
         <li><span class="check">&#10003;</span> Same thing cheaper</li>
         <li><span class="check">&#10003;</span> Full price history</li>
       </ul>
-      <%= link_to "Get Pro", new_user_registration_path, class: "plan-btn solid" %>
+      <%= link_to "Get Pro", pricing_path, class: "plan-btn solid" %>
     </div>
   </div>
 </section>

@@ -1,0 +1,51 @@
+<%= render "shared/nav" %>
+
+<section class="verdict-section">
+  <p class="section-label">// your analyses</p>
+
+  <% if @analyses.any? %>
+    <div class="dashboard-grid">
+      <% @analyses.each do |analysis| %>
+        <%= link_to analysis_path(analysis), class: "dashboard-card", style: "text-decoration: none; color: inherit;" do %>
+          <div class="dashboard-card-top">
+            <div class="product-info">
+              <div class="store-tag"><%= analysis.product.store %></div>
+              <div class="product-title" style="font-size: 16px;"><%= analysis.product.title&.truncate(50) || "Processing..." %></div>
+            </div>
+            <% if analysis.complete? %>
+              <% label = { "great_deal" => "GREAT DEAL", "fair" => "FAIR PRICE", "overpaying" => "OVERPAYING", "wait" => "WAIT" }[analysis.verdict] %>
+              <div class="verdict-badge <%= analysis.verdict_color %>" style="font-size: 11px; padding: 6px 12px;">
+                <span><%= label %></span>
+              </div>
+            <% elsif analysis.status == "failed" %>
+              <div class="verdict-badge red" style="font-size: 11px; padding: 6px 12px;">
+                <span>FAILED</span>
+              </div>
+            <% else %>
+              <div class="loading-dots" style="margin: 0;">
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+                <div class="loading-dot"></div>
+              </div>
+            <% end %>
+          </div>
+          <% if analysis.current_price %>
+            <div style="font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-top: 12px;">
+              <%= number_to_currency(analysis.current_price, unit: "R$", separator: ",", delimiter: ".") %>
+            </div>
+          <% end %>
+          <div style="font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); margin-top: 8px;">
+            <%= time_ago_in_words(analysis.created_at) %> ago
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+  <% else %>
+    <div style="text-align: center; padding: 80px 20px;">
+      <p style="font-size: 18px; color: var(--text-muted); margin-bottom: 24px;">No analyses yet.</p>
+      <%= link_to "Analyze your first product", root_path, class: "plan-btn solid", style: "display: inline-block; max-width: 260px;" %>
+    </div>
+  <% end %>
+</section>
+
+<%= render "shared/footer" %>

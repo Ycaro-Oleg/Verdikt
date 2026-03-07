@@ -1,0 +1,72 @@
+<% verdict_labels = { "great_deal" => "GREAT DEAL", "fair" => "FAIR PRICE", "overpaying" => "OVERPAYING", "wait" => "WAIT" } %>
+<% price_class = { "green" => "highlight", "red" => "warning" }[analysis.verdict_color] || "" %>
+
+<div class="verdict-card" style="opacity: 0; transform: translateY(8px); transition: opacity 0.3s, transform 0.3s;" data-controller="fade-in">
+  <div class="verdict-card-header">
+    <div class="product-info">
+      <div class="store-tag"><%= product.store %></div>
+      <div class="product-title"><%= product.title || "Unknown Product" %></div>
+    </div>
+    <div class="product-image">
+      <% if product.image_url.present? %>
+        <img src="<%= product.image_url %>" alt="<%= product.title %>">
+      <% end %>
+    </div>
+  </div>
+
+  <div class="verdict-body">
+    <div class="verdict-badge <%= analysis.verdict_color %>">
+      <span class="badge-icon">&#10022;</span>
+      <span><%= verdict_labels[analysis.verdict] || analysis.verdict&.upcase %></span>
+    </div>
+
+    <p class="verdict-explanation"><%= analysis.explanation %></p>
+
+    <% if analysis.current_price %>
+      <div class="price-stats">
+        <div class="stat-cell">
+          <div class="stat-label">Now</div>
+          <div class="stat-value <%= price_class %>"><%= number_to_currency(analysis.current_price, unit: "R$", separator: ",", delimiter: ".") %></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Average</div>
+          <div class="stat-value"><%= number_to_currency(analysis.avg_price, unit: "R$", separator: ",", delimiter: ".") %></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Lowest</div>
+          <div class="stat-value"><%= number_to_currency(analysis.lowest_price, unit: "R$", separator: ",", delimiter: ".") %></div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-label">Highest</div>
+          <div class="stat-value"><%= number_to_currency(analysis.highest_price, unit: "R$", separator: ",", delimiter: ".") %></div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+  <div class="alert-strip">
+    <span>&#128276;</span>
+    <span>Get notified when the price drops &mdash; <strong>Pro feature</strong></span>
+  </div>
+
+  <div class="card-actions">
+    <button class="action-btn" onclick="navigator.clipboard.writeText(window.location.href)">Share verdict</button>
+    <%= link_to "Check another", root_path, class: "action-btn" %>
+    <%= link_to "View product &rarr;".html_safe, product.url, target: "_blank", rel: "noopener", class: "action-btn primary" %>
+  </div>
+</div>
+
+<% if analysis.status == "failed" %>
+  <div class="verdict-card" style="margin-top: 16px;">
+    <div class="verdict-body">
+      <div class="verdict-badge red">
+        <span class="badge-icon">&#10022;</span>
+        <span>ANALYSIS FAILED</span>
+      </div>
+      <p class="verdict-explanation"><%= analysis.explanation %></p>
+    </div>
+    <div class="card-actions">
+      <%= link_to "Try again", root_path, class: "action-btn primary" %>
+    </div>
+  </div>
+<% end %>
