@@ -942,6 +942,33 @@ footer {
 
 .auth-links a:hover { color: var(--off-white); }
 
+/* DASHBOARD */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  max-width: 680px;
+}
+
+.dashboard-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+
+.dashboard-card:hover {
+  border-color: #444;
+}
+
+.dashboard-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
 /* MOBILE */
 @media (max-width: 768px) {
   nav { padding: 16px 20px; }
@@ -980,6 +1007,8 @@ footer {
   .pricing-grid .plan-card.featured {
     order: -1;
   }
+
+  .dashboard-grid { grid-template-columns: 1fr; }
 
   .demo-strip { padding: 14px 20px; }
   .ticker { padding: 10px 20px; }
