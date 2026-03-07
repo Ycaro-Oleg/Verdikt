@@ -1,0 +1,59 @@
+<%= render "shared/nav" %>
+
+<section class="pricing" style="padding-top: 100px;">
+  <p class="section-label">// pricing</p>
+  <h2 class="pricing-heading">Simple.<br>No nonsense.</h2>
+
+  <% if user_signed_in? && current_user.pro? %>
+    <div style="background: var(--green-dim); border: 1px solid rgba(0,230,118,0.2); border-radius: 10px; padding: 16px 20px; margin-bottom: 32px; max-width: 640px;">
+      <span style="color: var(--green); font-family: var(--font-mono); font-size: 13px;">&#10003; You're on the Pro plan</span>
+    </div>
+  <% elsif user_signed_in? %>
+    <div style="font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); margin-bottom: 32px;">
+      <%= current_user.checks_used_this_month %> / 5 free analyses used this month
+    </div>
+  <% end %>
+
+  <div class="pricing-grid">
+    <div class="plan-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">R$0</div>
+      <div class="plan-period">forever</div>
+      <ul class="plan-features-list">
+        <li><span class="check">&#10003;</span> 5 analyses / month</li>
+        <li><span class="check">&#10003;</span> Verdict + explanation</li>
+        <li><span class="check">&#10003;</span> Shareable card</li>
+        <li><span class="dash">&mdash;</span> Price drop alerts</li>
+        <li><span class="dash">&mdash;</span> Same thing cheaper</li>
+        <li><span class="dash">&mdash;</span> Unlimited history</li>
+      </ul>
+      <% if user_signed_in? %>
+        <%= link_to "Current plan", "#", class: "plan-btn outline", style: "pointer-events: none; opacity: 0.5;" %>
+      <% else %>
+        <%= link_to "Start free", new_user_registration_path, class: "plan-btn outline" %>
+      <% end %>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-name featured">Pro</div>
+      <div class="plan-price">R$49</div>
+      <div class="plan-period">per month &middot; cancel anytime</div>
+      <ul class="plan-features-list">
+        <li><span class="check">&#10003;</span> Unlimited analyses</li>
+        <li><span class="check">&#10003;</span> Verdict + explanation</li>
+        <li><span class="check">&#10003;</span> Shareable card</li>
+        <li><span class="check">&#10003;</span> Price drop alerts</li>
+        <li><span class="check">&#10003;</span> Same thing cheaper</li>
+        <li><span class="check">&#10003;</span> Full price history</li>
+      </ul>
+      <% if user_signed_in? && current_user.pro? %>
+        <%= link_to "Current plan", "#", class: "plan-btn solid", style: "pointer-events: none; opacity: 0.7;" %>
+      <% elsif user_signed_in? %>
+        <%= button_to "Get Pro", checkout_path, method: :post, class: "plan-btn solid" %>
+      <% else %>
+        <%= link_to "Get Pro", new_user_registration_path, class: "plan-btn solid" %>
+      <% end %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/footer" %>

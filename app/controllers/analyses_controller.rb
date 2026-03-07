@@ -1,5 +1,8 @@
 class AnalysesController < ApplicationController
+  include Paywall
+
   before_action :authenticate_user!
+  before_action :check_analysis_limit!, only: :create
 
   def create
     url = params[:url]&.strip
@@ -14,6 +17,7 @@ class AnalysesController < ApplicationController
     product.save!
 
     analysis = current_user.analyses.create!(product: product, status: "pending")
+    increment_usage!
 
     ProductScrapeJob.perform_later(analysis.id)
 

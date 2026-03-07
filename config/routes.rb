@@ -14,8 +14,14 @@ Rails.application.routes.draw do
   get "health", to: "health#show"
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # Core
   resources :analyses, only: [:create, :show]
   get "dashboard", to: "dashboard#index"
+
+  # Monetization
+  get "pricing", to: "pricing#index"
+  post "checkout", to: "checkouts#create"
+  post "webhooks/stripe", to: "webhooks#stripe"
 
   root "home#index"
 end
