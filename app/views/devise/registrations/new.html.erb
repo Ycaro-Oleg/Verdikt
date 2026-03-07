@@ -1,0 +1,42 @@
+<%= render "shared/nav" %>
+
+<div class="auth-container">
+  <div class="auth-card">
+    <h2>Create account</h2>
+
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name)) do |f| %>
+      <% if resource.errors.any? %>
+        <div style="color: var(--red); font-size: 13px; margin-bottom: 16px;">
+          <% resource.errors.full_messages.each do |message| %>
+            <p><%= message %></p>
+          <% end %>
+        </div>
+      <% end %>
+
+      <div class="field">
+        <%= f.label :email %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", placeholder: "you@email.com" %>
+      </div>
+
+      <div class="field">
+        <%= f.label :password %>
+        <%= f.password_field :password, autocomplete: "new-password", placeholder: "Min. 6 characters" %>
+      </div>
+
+      <div class="field">
+        <%= f.label :password_confirmation %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", placeholder: "Confirm password" %>
+      </div>
+
+      <div class="actions">
+        <%= f.submit "Create account" %>
+      </div>
+    <% end %>
+
+    <div class="auth-links">
+      <%= link_to "Already have an account? Sign in", new_session_path(resource_name) %>
+    </div>
+  </div>
+</div>
+
+<%= render "shared/footer" %>

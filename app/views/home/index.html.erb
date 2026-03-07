@@ -1,0 +1,106 @@
+<%= render "shared/nav" %>
+
+<!-- TICKER -->
+<div class="ticker">
+  <span class="ticker-inner">
+    &nbsp;
+  </span>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">// AI-powered purchase advisor</p>
+  <h1>
+    Should you<br>
+    <span class="line-muted">buy this</span><br>
+    right now?
+  </h1>
+  <p class="hero-sub">Paste any product URL. Get a clear verdict in seconds. No charts. No noise. Just: buy, wait, or skip.</p>
+
+  <div class="input-wrap">
+    <input class="url-input" type="text" placeholder="Paste any product URL — Amazon, Shopee, Mercado Livre, anywhere..." id="product-url" />
+    <button class="analyze-btn" id="analyze-btn">Analyze</button>
+  </div>
+
+  <p class="input-hint">Works on any store &middot; Free &middot; No account needed</p>
+
+  <div class="analysis-count">
+    <div class="live-dot"></div>
+    <span id="analysis-counter"><%= Analysis.count.to_fs(:delimited) %></span> analyses completed
+  </div>
+</section>
+
+<!-- FEATURES GRID -->
+<section class="features" id="features">
+  <p class="section-label">// what makes it different</p>
+  <div class="features-grid">
+    <div class="feature-cell">
+      <span class="feature-icon">&#9878;&#65039;</span>
+      <div class="feature-title">The Verdict</div>
+      <p class="feature-desc">Not a graph. Not raw data. A clear decision: buy now, wait, or you're overpaying. No interpretation needed.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">&#127760;</span>
+      <div class="feature-title">Any URL, anywhere</div>
+      <p class="feature-desc">Mercado Livre, Shopee, Americanas, Amazon, Zara, any store on the internet. Not just a list of pre-approved sites.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">&#128269;</span>
+      <div class="feature-title">Same thing, cheaper</div>
+      <p class="feature-desc">We find the identical product sold under different brands or stores at a fraction of the price.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">&#128172;</span>
+      <div class="feature-title">Plain language</div>
+      <p class="feature-desc">"This drops every Black Friday. You have 3 weeks." Not a price history chart you have to interpret yourself.</p>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">&#128228;</span>
+      <div class="feature-title">Shareable verdict card</div>
+      <p class="feature-desc">One click generates a card to share on WhatsApp groups, Reddit, Twitter. "Look what I almost paid."</p>
+    </div>
+    <div class="feature-cell">
+      <span class="feature-icon">&#127463;&#127479;</span>
+      <div class="feature-title">Made for Brazil</div>
+      <p class="feature-desc">Prices in BRL. Brazilian stores first. UI in Portuguese. The only tool that actually understands the BR market.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <p class="section-label">// pricing</p>
+  <h2 class="pricing-heading">Simple.<br>No nonsense.</h2>
+  <div class="pricing-grid">
+    <div class="plan-card">
+      <div class="plan-name">Free</div>
+      <div class="plan-price">R$0</div>
+      <div class="plan-period">forever</div>
+      <ul class="plan-features-list">
+        <li><span class="check">&#10003;</span> 5 analyses / month</li>
+        <li><span class="check">&#10003;</span> Verdict + explanation</li>
+        <li><span class="check">&#10003;</span> Shareable card</li>
+        <li><span class="dash">&mdash;</span> Price drop alerts</li>
+        <li><span class="dash">&mdash;</span> Same thing cheaper</li>
+        <li><span class="dash">&mdash;</span> Unlimited history</li>
+      </ul>
+      <%= link_to "Start free", new_user_registration_path, class: "plan-btn outline" %>
+    </div>
+    <div class="plan-card featured">
+      <div class="plan-name featured">Pro</div>
+      <div class="plan-price">R$49</div>
+      <div class="plan-period">per month &middot; cancel anytime</div>
+      <ul class="plan-features-list">
+        <li><span class="check">&#10003;</span> Unlimited analyses</li>
+        <li><span class="check">&#10003;</span> Verdict + explanation</li>
+        <li><span class="check">&#10003;</span> Shareable card</li>
+        <li><span class="check">&#10003;</span> Price drop alerts</li>
+        <li><span class="check">&#10003;</span> Same thing cheaper</li>
+        <li><span class="check">&#10003;</span> Full price history</li>
+      </ul>
+      <%= link_to "Get Pro", new_user_registration_path, class: "plan-btn solid" %>
+    </div>
+  </div>
+</section>
+
+<%= render "shared/footer" %>
