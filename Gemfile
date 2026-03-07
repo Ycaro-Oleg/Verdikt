@@ -45,6 +45,7 @@ gem "devise"
 
 # Background jobs
 gem "sidekiq", "~> 7.0"
+gem "connection_pool", "~> 2.4"
 
 # Environment variables
 gem "dotenv-rails"
@@ -62,8 +63,6 @@ group :development, :test do
   # Static analysis for security vulnerabilities [https://brakemanscanner.org/]
   gem "brakeman", require: false
 
-  # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
-  gem "rubocop-rails-omakase", require: false
 end
 
 group :development do
