@@ -44,7 +44,7 @@ gem "image_processing", "~> 1.2"
 gem "devise"
 
 # Background jobs
-gem "sidekiq", "~> 7.0"
+gem "sidekiq", "~> 8.0"
 gem "connection_pool", "~> 2.4"
 
 # Environment variables
