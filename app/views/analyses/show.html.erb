@@ -1,0 +1,20 @@
+<%= render "shared/nav" %>
+
+<section class="verdict-section">
+  <p class="section-label">// verdict output</p>
+
+  <div id="verdict-card">
+    <% if @analysis.complete? %>
+      <%= render "analyses/verdict_card", analysis: @analysis, product: @product %>
+    <% else %>
+      <%= render "analyses/loading" %>
+    <% end %>
+  </div>
+</section>
+
+<% unless @analysis.complete? || @analysis.status == "failed" %>
+  <meta name="turbo-refresh-scroll" content="preserve">
+  <meta http-equiv="refresh" content="2">
+<% end %>
+
+<%= render "shared/footer" %>

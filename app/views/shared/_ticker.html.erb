@@ -1,0 +1,14 @@
+<% recent = Analysis.where(status: "complete").includes(:product).order(created_at: :desc).limit(20) %>
+<% if recent.any? %>
+  <div class="ticker">
+    <span class="ticker-inner">
+      <% 2.times do %>
+        <% recent.each do |a| %>
+          <% icon = { "green" => "\u{1F7E2}", "red" => "\u{1F534}", "yellow" => "\u{1F7E1}", "orange" => "\u23F3" }[a.verdict_color] || "\u2022" %>
+          <% label = { "great_deal" => "GREAT DEAL", "fair" => "FAIR PRICE", "overpaying" => "OVERPAYING", "wait" => "WAIT" }[a.verdict] || a.verdict&.upcase %>
+          <%= icon %> <%= label %> &mdash; <%= a.product.title&.truncate(30) %> &nbsp;&middot;&nbsp;
+        <% end %>
+      <% end %>
+    </span>
+  </div>
+<% end %>
